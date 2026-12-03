@@ -1,0 +1,8 @@
+.env
+data/*.db
+data/*.db-*
+data/correos_simulados.log
+respaldos/
+__pycache__/
+*.pyc
+.venv/
