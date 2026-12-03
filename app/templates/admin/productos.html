@@ -1,0 +1,29 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}Productos{% endblock %}
+{% block panel %}
+<h1>Productos</h1>
+<p class="candado">Los datos de productos y precios viven en el módulo de ventas; este panel los edita a través del gateway. Las fotos se guardan en este sitio.</p>
+{% if not ventas_ok %}<div class="msg aviso" role="alert"><span aria-hidden="true">⚠</span><span>El módulo de ventas no responde por ahora. No se puede editar el catálogo; el resto del panel sigue disponible.</span></div>
+{% else %}
+<div class="grilla">{% for p in productos %}
+  <div class="tarjeta admin-prod">
+    <div class="foto"><img src="{{ imagen_producto(p.id) }}" alt="{{ p.nombre }}" width="480" height="480" loading="lazy"></div>
+    <h2 class="sin-margen">{{ p.nombre }}</h2>
+    <form method="post" action="{{ url_for('admin.producto_editar', id_producto=p.id) }}" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="campo"><label for="d{{ p.id }}">Descripción</label><textarea id="d{{ p.id }}" name="descripcion" maxlength="300">{{ p.descripcion }}</textarea></div>
+      <div class="campo"><label for="p{{ p.id }}">Precio (CLP)</label>
+        {% if puede('PRECIO_EDITAR') %}<input id="p{{ p.id }}" name="precio" type="number" min="100" max="1000000" value="{{ p.precio }}">
+        {% else %}<input id="p{{ p.id }}" type="number" value="{{ p.precio }}" disabled aria-describedby="l{{ p.id }}"><div class="candado" id="l{{ p.id }}">🔒 Solo la dueña puede cambiar precios.</div>{% endif %}</div>
+      <p>Stock: {{ p.disponible if p.disponible is not none else 'sin dato' }}</p>
+      <button class="btn" type="submit">Guardar</button>
+    </form>
+    <form class="subida" method="post" enctype="multipart/form-data" action="{{ url_for('admin.producto_foto', id_producto=p.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="campo"><label for="f{{ p.id }}">Foto del producto</label><input id="f{{ p.id }}" name="foto" type="file" accept="image/jpeg,image/png,image/webp"><div class="ayuda">JPG, PNG o WEBP, hasta 2 MB. Reemplaza a la imagen actual.</div></div>
+      <button class="btn sec chico" type="submit">Subir foto</button>
+    </form>
+    <form class="en-linea" method="post" action="{{ url_for('admin.producto_foto_quitar', id_producto=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn sec chico" type="submit">Quitar foto subida</button></form>
+  </div>{% endfor %}</div>
+{% endif %}
+{% endblock %}

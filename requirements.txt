@@ -1,0 +1,2 @@
+Flask>=3.1
+psycopg[binary]>=3.1     # solo necesario si RGB_DATABASE_URL apunta a PostgreSQL

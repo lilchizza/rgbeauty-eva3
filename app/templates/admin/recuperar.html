@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Recuperar contraseña{% endblock %}
+{% block contenido %}
+<h1>Recuperar contraseña</h1>
+{% if mensaje %}<div class="msg info" role="status"><span aria-hidden="true">ℹ</span><span>{{ mensaje }}</span></div>{% endif %}
+<form class="tarjeta" method="post" action="{{ url_for('admin.recuperar') }}" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="campo"><label for="correo">Correo de tu cuenta *</label><input id="correo" name="correo" type="email" required></div>
+  <button class="btn" type="submit">Enviar enlace</button>
+  <p><a href="{{ url_for('admin.ingresar') }}">Volver al ingreso</a></p>
+</form>
+{% endblock %}

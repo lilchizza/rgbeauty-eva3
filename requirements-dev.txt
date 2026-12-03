@@ -1,0 +1,3 @@
+-r requirements.txt
+requests>=2.31           # pruebas de integracion y carga
+playwright>=1.40         # solo para tomar capturas (scripts/capturas.py)

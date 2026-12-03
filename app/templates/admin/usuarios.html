@@ -1,0 +1,28 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}Usuarios y roles{% endblock %}
+{% block panel %}
+<h1>Usuarios y roles</h1>
+<div class="tarjeta tabla-wrap"><table>
+<thead><tr><th>Persona</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Último ingreso</th><th>Acciones</th></tr></thead>
+<tbody>{% for u in usuarios %}<tr>
+  <td>{{ u.nombres }} {{ u.apellidos }}</td><td>{{ u.correo }}</td><td>{{ u.rol|capitalize }}</td>
+  <td>{% if u.activo %}<span class="etq ACTIVO">Activa</span>{% else %}<span class="etq INACTIVO">Desactivada</span>{% endif %}</td><td>{{ u.ultimo_login|fecha }}</td>
+  <td><div class="acciones">
+    <form class="en-linea" method="post" action="{{ url_for('admin.usuario_estado', id_usuario=u.id_usuario) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="activo" value="{{ 0 if u.activo else 1 }}"><button class="btn sec" type="submit">{{ 'Desactivar' if u.activo else 'Activar' }}</button></form>
+    <form class="en-linea" method="post" action="{{ url_for('admin.usuario_rol', id_usuario=u.id_usuario) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="candado" for="r{{ u.id_usuario }}">Rol</label>
+      <select id="r{{ u.id_usuario }}" name="rol"><option value="DUENA" {{ 'selected' if u.rol=='DUENA' }}>Dueña</option><option value="ASISTENTE" {{ 'selected' if u.rol=='ASISTENTE' }}>Asistente</option></select>
+      <button class="btn sec" type="submit">Cambiar</button></form>
+  </div></td></tr>{% endfor %}</tbody></table></div>
+<h2>Invitar a una persona</h2>
+<form class="tarjeta" method="post" action="{{ url_for('admin.usuario_nuevo') }}" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="campo"><label for="nombres">Nombres *</label><input id="nombres" name="nombres" required></div>
+  <div class="campo"><label for="apellidos">Apellidos *</label><input id="apellidos" name="apellidos" required></div>
+  <div class="campo"><label for="correo">Correo *</label><input id="correo" name="correo" type="email" required></div>
+  <div class="campo"><label for="rol">Rol *</label><select id="rol" name="rol"><option value="ASISTENTE">Asistente</option><option value="DUENA">Dueña</option></select></div>
+  <button class="btn" type="submit">Crear e invitar</button>
+  <p class="candado">La persona elige su propia contraseña desde un enlace de un solo uso (el correo está simulado en esta versión).</p>
+</form>
+{% endblock %}

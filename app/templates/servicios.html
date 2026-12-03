@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Servicios{% endblock %}
+{% block contenido %}
+<p class="orn" aria-hidden="true">◆ ◆ ◆</p>
+<h1>Servicios de peluquería</h1>
+{% if pagina %}<div class="tarjeta">{% for b in pagina.bloques %}<div>{{ b.contenido|limpio|safe }}</div>{% endfor %}</div>{% endif %}
+<div class="grilla tres">{% for k, sv in servicios.items() %}
+  <article class="tarjeta servicio"><img src="{{ url_for('static', filename='img/servicios/' + sv.imagen + '.svg') }}" alt="" loading="lazy" width="480" height="360">
+    <div class="cuerpo"><h2>{{ sv.nombre }}</h2><p>{{ sv.texto }}</p><a class="btn chico" href="{{ url_for('publico.reservar', servicio=k) }}">Ver horarios</a></div></article>{% endfor %}
+</div>
+<p class="candado">Atendemos {{ negocio.horario|lower }}. Si prefieres, reserva por <a href="{{ negocio.wa_link }}" rel="noopener noreferrer">WhatsApp {{ negocio.whatsapp }}</a>.</p>
+{% endblock %}

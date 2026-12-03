@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="admin-grid">
+  <aside class="lateral" aria-label="Administración">
+    <div class="perfil"><span class="logo" aria-hidden="true">{{ usuario.nombres[:1] }}{{ usuario.apellidos[:1] }}</span><p class="sin-margen"><strong>{{ usuario.nombres }} {{ usuario.apellidos }}</strong><br><span class="candado">Perfil: {{ rol|capitalize }}</span></p></div>
+    <ul>
+      <li><a href="{{ url_for('admin.panel') }}" {% if request.endpoint=='admin.panel' %}aria-current="page"{% endif %}>Resumen</a></li>
+      {% if puede('CONTENIDO_EDITAR') %}<li><a href="{{ url_for('admin.paginas') }}" {% if request.endpoint.startswith('admin.pagina') %}aria-current="page"{% endif %}>Contenido</a></li>{% endif %}
+      {% if puede('PRODUCTO_EDITAR') %}<li><a href="{{ url_for('admin.productos') }}" {% if request.endpoint=='admin.productos' %}aria-current="page"{% endif %}>Productos</a></li>{% endif %}
+      {% if puede('USUARIO_GESTIONAR') %}<li><a href="{{ url_for('admin.usuarios') }}" {% if request.endpoint=='admin.usuarios' %}aria-current="page"{% endif %}>Usuarios y roles</a></li>{% endif %}
+      {% if puede('AUDITORIA_VER') %}<li><a href="{{ url_for('admin.auditoria') }}" {% if request.endpoint=='admin.auditoria' %}aria-current="page"{% endif %}>Auditoría</a></li>
+      <li><a href="{{ url_for('admin.modulos') }}" {% if request.endpoint=='admin.modulos' %}aria-current="page"{% endif %}>Módulos conectados</a></li>{% endif %}
+    </ul>
+    <form method="post" action="{{ url_for('admin.salir') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn sec" type="submit">Cerrar sesión</button></form>
+  </aside>
+  <section>{% block panel %}{% endblock %}</section>
+</div>
+{% endblock %}

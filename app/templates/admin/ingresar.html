@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Ingreso del equipo{% endblock %}
+{% block contenido %}
+<h1>Ingreso del equipo</h1>
+<form class="tarjeta" method="post" action="{{ url_for('admin.ingresar') }}" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="campo"><label for="correo">Correo *</label><input id="correo" name="correo" type="email" value="{{ correo }}" autocomplete="username" required></div>
+  <div class="campo"><label for="clave">Contraseña *</label><input id="clave" name="clave" type="password" autocomplete="current-password" required></div>
+  <button class="btn" type="submit">Ingresar</button>
+  <p><a href="{{ url_for('admin.recuperar') }}">Olvidé mi contraseña</a></p>
+</form>
+{% endblock %}

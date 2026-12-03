@@ -1,0 +1,14 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}{{ 'Editar página' if pagina else 'Nueva página' }}{% endblock %}
+{% block panel %}
+<h1>{{ 'Editar página' if pagina else 'Nueva página' }}</h1>
+{% if pagina and pagina.estado=='PUBLICADA' %}<div class="msg info" role="status"><span aria-hidden="true">ℹ</span><span>Esta página está publicada. Para editarla, despublícala primero (volver a borrador).</span></div>{% endif %}
+<form class="tarjeta" method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="campo"><label for="titulo">Título *</label><input id="titulo" name="titulo" value="{{ titulo }}" maxlength="120" required {{ 'readonly' if pagina and pagina.estado=='PUBLICADA' }}></div>
+  <div class="campo"><label for="texto">Contenido *</label><textarea id="texto" name="texto" required {{ 'readonly' if pagina and pagina.estado=='PUBLICADA' }}>{{ texto }}</textarea>
+    <div class="ayuda">Separa los párrafos con una línea en blanco. Se permiten negritas, cursivas, listas y enlaces; el resto se elimina por seguridad.</div></div>
+  {% if not pagina or pagina.estado!='PUBLICADA' %}<button class="btn" type="submit">Guardar</button>{% endif %}
+  <a class="btn sec" href="{{ url_for('admin.paginas') }}">Volver</a>
+</form>
+{% endblock %}

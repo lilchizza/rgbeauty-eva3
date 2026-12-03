@@ -1,0 +1,15 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}Módulos conectados{% endblock %}
+{% block panel %}
+<h1>Módulos conectados</h1>
+<form method="post" action="{{ url_for('admin.modulos_verificar') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn" type="submit">Verificar conexión ahora</button></form>
+<div class="tarjeta tabla-wrap"><table>
+<thead><tr><th>Módulo</th><th>URL</th><th>Contrato</th><th>Timeout</th><th>Estado</th><th>Circuito</th><th>Última verificación</th></tr></thead>
+<tbody>{% for m in modulos %}<tr><td>{{ m.nombre }}</td><td>{{ m.base_url }}</td><td>{{ m.version_contrato }}</td><td>{{ m.timeout_ms }} ms</td>
+<td><span class="etq {{ m.estado }}">{{ m.estado }}</span></td><td>{{ m.circuito }}</td><td>{{ m.ultima_verificacion|fecha }}</td></tr>{% endfor %}</tbody></table></div>
+<h2>Últimas llamadas (bitácora de integración)</h2>
+{% if not eventos %}<div class="tarjeta estados-vacios"><p>Aún no hay llamadas registradas.</p></div>{% endif %}
+<div class="tarjeta tabla-wrap"><table>
+<thead><tr><th>Fecha</th><th>Módulo</th><th>Llamada</th><th>Resultado</th><th>Duración</th></tr></thead>
+<tbody>{% for e in eventos %}<tr><td>{{ e.fecha|fecha }}</td><td>{{ e.modulo }}</td><td>{{ e.metodo }} {{ e.ruta }}</td><td>{{ e.resultado }}</td><td>{{ e.duracion_ms }} ms</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

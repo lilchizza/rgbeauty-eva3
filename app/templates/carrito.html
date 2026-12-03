@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titulo %}Carrito{% endblock %}
+{% block contenido %}
+<h1>Tu carrito</h1>
+{% if not filas %}
+  <div class="tarjeta estados-vacios"><p>Tu carrito está vacío.</p><a class="btn" href="{{ url_for('publico.catalogo') }}">Ver productos</a></div>
+{% else %}
+  {% if not precios_ok %}<div class="msg aviso" role="alert"><span aria-hidden="true">⚠</span><span>No pudimos actualizar los precios ahora; tu carrito se mantiene.</span></div>{% endif %}
+  <div class="dos-col">
+  <div>
+    <div class="tarjeta tabla-wrap"><table>
+      <caption class="solo-lector">Productos en tu carrito</caption>
+      <thead><tr><th>Producto</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th><th><span class="solo-lector">Acción</span></th></tr></thead>
+      <tbody>{% for f in filas %}<tr><td><div class="item"><img src="{{ imagen_producto(f.id) }}" alt="" width="64" height="64"><strong>{{ f.nombre }}</strong></div></td><td>{{ f.cant }}</td>
+        <td>{% if f.precio is not none %}{{ f.precio|clp }}{% else %}—{% endif %}</td>
+        <td>{% if f.precio is not none %}{{ (f.precio * f.cant)|clp }}{% else %}—{% endif %}</td>
+        <td><form class="en-linea" method="post" action="{{ url_for('publico.carrito_quitar') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="id" value="{{ f.id }}"><button class="btn sec chico" type="submit">Quitar</button></form></td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% if estimado is not none %}<div class="tarjeta"><p class="sin-margen">Total estimado</p><p class="total sin-margen">{{ estimado|clp }}</p><span class="candado">El total final lo calcula y confirma el módulo de ventas.</span></div>{% endif %}
+  </div>
+  <div class="resumen-pedido">
+  <h2 class="sin-margen">Tus datos</h2>
+  <form class="tarjeta" method="post" action="{{ url_for('publico.carrito_pagar') }}" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% for campo, etiqueta, tipo, ayuda in [('nombre','Nombre completo *','text',''),('rut','RUT *','text','Ejemplo: 12.345.678-5'),('correo','Correo *','email','Te enviaremos la confirmación aquí'),('telefono','Celular *','tel','Ejemplo: +56 9 1111 1111')] %}
+    <div class="campo {{ 'error' if errores.get(campo) }}">
+      <label for="{{ campo }}">{{ etiqueta }}</label>
+      <input id="{{ campo }}" name="{{ campo }}" type="{{ tipo }}" value="{{ datos.get(campo,'') }}" autocomplete="off" {% if errores.get(campo) %}aria-invalid="true" aria-describedby="e-{{ campo }}"{% endif %}>
+      {% if ayuda %}<div class="ayuda">{{ ayuda }}</div>{% endif %}
+      {% if errores.get(campo) %}<div class="msg-campo" id="e-{{ campo }}"><span aria-hidden="true">✖</span> {{ errores[campo] }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <button class="btn" type="submit">Confirmar pedido</button>
+    <p class="candado">El pago se realiza en la pasarela del módulo de ventas; este sitio no recibe datos de tarjeta.</p>
+  </form>
+  </div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}Resumen{% endblock %}
+{% block panel %}
+<h1>Resumen</h1>
+<div class="grilla">
+  <div class="tarjeta"><h2>Páginas del sitio</h2>
+    {% for r in resumen.paginas %}<p><span class="etq {{ r.estado }}">{{ r.estado|replace('_',' ') }}</span> {{ r.n }}</p>{% else %}<p>Aún no hay páginas.</p>{% endfor %}</div>
+  <div class="tarjeta"><h2>Pendientes de revisión</h2><p>{{ resumen.pendientes }} página(s) esperan publicación.</p>
+    {% if puede('CONTENIDO_EDITAR') %}<a class="btn sec" href="{{ url_for('admin.paginas') }}">Ir a contenido</a>{% endif %}</div>
+</div>
+{% endblock %}

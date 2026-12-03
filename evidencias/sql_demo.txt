@@ -1,0 +1,77 @@
+DEMOSTRACION DE DATOS | fecha: 02-12-2026 20:05 | motor: sqlite | Python 3.12.3
+====================================================================================================
+[1] Esquema creado y datos ficticios cargados
+    usuario: 2 filas
+    rol: 2 filas
+    permiso: 7 filas
+    rol_permiso: 10 filas
+    modulo_externo: 3 filas
+    pagina: 4 filas
+    bloque_pagina: 5 filas
+
+[2] Q1. Usuarios, rol y cantidad de permisos
+correo                  | rol       | permisos
+------------------------+-----------+---------
+asistente@rgbeauty.test | ASISTENTE | 3       
+duena@rgbeauty.test     | DUENA     | 7       
+(2 filas)
+
+[3] Q2. Permisos efectivos de la asistente
+codigo          
+----------------
+AGENDA_VER      
+CONTENIDO_EDITAR
+PRODUCTO_EDITAR 
+(3 filas)
+
+[4] Q3. Paginas con estado, autora y cantidad de bloques
+slug                 | estado      | autora | bloques
+---------------------+-------------+--------+--------
+inicio               | PUBLICADA   | Romina | 2      
+servicios            | PUBLICADA   | Romina | 1      
+ofertas-de-primavera | EN_REVISION | Ana    | 1      
+resultados           | BORRADOR    | Ana    | 1      
+(4 filas)
+
+[5] Pruebas de integridad (el motor debe RECHAZAR todo salvo el ultimo caso)
+    I01 Correo de usuario duplicado (UNIQUE)
+        resultado: RECHAZADO (esperado: RECHAZADO) [OK]
+    I02 Rol inexistente (FOREIGN KEY)
+        resultado: RECHAZADO (esperado: RECHAZADO) [OK]
+    I03 Par rol-permiso repetido (PRIMARY KEY)
+        resultado: RECHAZADO (esperado: RECHAZADO) [OK]
+    I04 Slug de pagina repetido (UNIQUE)
+        resultado: RECHAZADO (esperado: RECHAZADO) [OK]
+    I05 Estado de pagina fuera del dominio (CHECK)
+        resultado: RECHAZADO (esperado: RECHAZADO) [OK]
+    I06 Pagina PUBLICADA sin publicador (CHECK compuesto)
+        resultado: RECHAZADO (esperado: RECHAZADO) [OK]
+    I07 Timeout de modulo fuera de rango (CHECK)
+        resultado: RECHAZADO (esperado: RECHAZADO) [OK]
+    I08 Intentos fallidos negativos (CHECK)
+        resultado: RECHAZADO (esperado: RECHAZADO) [OK]
+    I09 Bloque con orden repetido en la misma pagina (UNIQUE)
+        resultado: RECHAZADO (esperado: RECHAZADO) [OK]
+    I10 Bloque con tipo invalido (CHECK)
+        resultado: RECHAZADO (esperado: RECHAZADO) [OK]
+    I11 Evento de integracion de un modulo inexistente (FOREIGN KEY)
+        resultado: RECHAZADO (esperado: RECHAZADO) [OK]
+    I12 Pagina BORRADOR valida (debe ser ACEPTADA)
+        resultado: ACEPTADO (esperado: ACEPTADO) [OK]
+
+[6] Indices usados por las consultas frecuentes (EXPLAIN QUERY PLAN)
+    SELECT * FROM pagina WHERE estado = 'PUBLICADA'
+        -> SEARCH pagina USING INDEX ix_pagina_estado (estado=?)
+    SELECT * FROM auditoria WHERE fecha > '2026-01-01'
+        -> SEARCH auditoria USING INDEX ix_auditoria_fecha (fecha>?)
+    SELECT * FROM pagina WHERE slug = 'inicio'
+        -> SEARCH pagina USING INDEX sqlite_autoindex_pagina_1 (slug=?)
+
+[7] Almacenamiento flexible (JSON) dentro del mismo motor: escritura y lectura de evento_integracion.detalle
+    escritura: evento con detalle {"motivo": "$.items[0].id: tipo str, se esperaba int", "intento": 1}
+modulo | resultado         | motivo_json                             
+-------+-------------------+-----------------------------------------
+ventas | CONTRATO_INVALIDO | $.items[0].id: tipo str, se esperaba int
+(1 filas)
+
+RESUMEN: todas las verificaciones se comportaron como se esperaba

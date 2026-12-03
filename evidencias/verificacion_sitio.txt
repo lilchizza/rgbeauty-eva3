@@ -1,0 +1,18 @@
+[OK ] movil 390px        /                                desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] movil 390px        /servicios                       desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] movil 390px        /catalogo                        desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] movil 390px        /catalogo?cat=profesionales      desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] movil 390px        /catalogo?cat=accesorios         desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] movil 390px        /reservar                        desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] movil 390px        /carrito                         desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] movil 390px        /admin/ingresar                  desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] escritorio 1280px  /                                desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] escritorio 1280px  /servicios                       desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] escritorio 1280px  /catalogo                        desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] escritorio 1280px  /catalogo?cat=profesionales      desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] escritorio 1280px  /catalogo?cat=accesorios         desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] escritorio 1280px  /reservar                        desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] escritorio 1280px  /carrito                         desborde=0px imagenes_rotas=0 errores=0 []
+[OK ] escritorio 1280px  /admin/ingresar                  desborde=0px imagenes_rotas=0 errores=0 []
+
+Resultado: 16/16 verificaciones sin problemas

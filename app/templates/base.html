@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="R&amp;G Beauty Spa en Copiapó: peluquería, productos profesionales para el cabello y accesorios. Reserva tu hora en línea.">
+<title>{% block titulo %}R&amp;G Beauty Spa{% endblock %} · R&amp;G Beauty Spa</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="aviso-top">Peluquería y productos para el cabello · Copiapó · {{ negocio.horario }} · WhatsApp {{ negocio.whatsapp }}</div>
+<header class="sitio"><div class="barra">
+  <a class="marca" href="{{ url_for('publico.inicio') }}" aria-label="R&amp;G Beauty Spa, ir al inicio"><span class="logo" aria-hidden="true">R&amp;G</span><span class="marca-texto">R&amp;G Beauty<small>Spa</small></span></a>
+  <nav aria-label="Principal"><ul>
+    <li><a href="{{ url_for('publico.inicio') }}" {% if request.endpoint=='publico.inicio' %}aria-current="page"{% endif %}>Inicio</a></li>
+    <li><a href="{{ url_for('publico.lista_servicios') }}" {% if request.endpoint=='publico.lista_servicios' %}aria-current="page"{% endif %}>Servicios</a></li>
+    <li><a href="{{ url_for('publico.catalogo') }}" {% if request.endpoint=='publico.catalogo' and not request.args.get('cat') %}aria-current="page"{% endif %}>Productos</a></li>
+    <li><a href="{{ url_for('publico.catalogo', cat='profesionales') }}" {% if request.endpoint=='publico.catalogo' and request.args.get('cat')=='profesionales' %}aria-current="page"{% endif %}>Para profesionales</a></li>
+    <li><a href="{{ url_for('publico.catalogo', cat='accesorios') }}" {% if request.endpoint=='publico.catalogo' and request.args.get('cat')=='accesorios' %}aria-current="page"{% endif %}>Accesorios</a></li>
+    <li><a href="{{ url_for('publico.reservar') }}" {% if request.endpoint=='publico.reservar' %}aria-current="page"{% endif %}>Reservar hora</a></li>
+    <li><a class="carrito" href="{{ url_for('publico.carrito') }}" {% if request.endpoint=='publico.carrito' %}aria-current="page"{% endif %}>Carrito ({{ n_carrito }})</a></li>
+  </ul></nav>
+</div></header>
+{% macro mensajes() %}
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, texto in msgs %}
+      <div class="msg {{ cat }}" role="{{ 'alert' if cat in ('error','aviso') else 'status' }}">
+        <span aria-hidden="true">{{ {'exito':'✓','error':'✖','aviso':'⚠','info':'ℹ'}[cat] }}</span><span>{{ texto }}</span></div>
+    {% endfor %}
+  {% endwith %}
+{% endmacro %}
+<main id="contenido" class="{% block mclase %}{% endblock %}">
+{{ mensajes() }}
+{% block contenido %}{% endblock %}
+</main>
+<footer class="sitio">
+  <div class="pie">
+    <div><h2>R&amp;G Beauty Spa</h2><p>Peluquería, productos profesionales y accesorios para el cuidado de tu cabello.</p><p class="orn" aria-hidden="true">◆ ◆ ◆</p></div>
+    <div><h2>Explorar</h2><ul>
+      <li><a href="{{ url_for('publico.lista_servicios') }}">Servicios</a></li>
+      <li><a href="{{ url_for('publico.catalogo') }}">Productos</a></li>
+      <li><a href="{{ url_for('publico.catalogo', cat='profesionales') }}">Para profesionales</a></li>
+      <li><a href="{{ url_for('publico.catalogo', cat='accesorios') }}">Accesorios</a></li>
+      <li><a href="{{ url_for('publico.reservar') }}">Reservar hora</a></li></ul></div>
+    <div><h2>Contacto</h2>
+      <p>Copiapó, Atacama</p>
+      <p>{{ negocio.horario }}</p>
+      <p><a href="{{ negocio.wa_link }}" rel="noopener noreferrer">WhatsApp {{ negocio.whatsapp }}</a></p>
+      <p><a href="{{ negocio.instagram }}" rel="noopener noreferrer">Instagram {{ negocio.instagram_usuario }}</a></p>
+      <p><a href="{{ url_for('admin.ingresar') }}">Acceso del equipo</a></p></div>
+  </div>
+  <div class="pie-fin">© 2026 R&amp;G Beauty Spa · Proyecto académico INACAP. Los precios y datos de pedidos son de demostración.</div>
+</footer>
+<a class="wa-flotante" href="{{ negocio.wa_link }}?text=Hola%20R%26G%20Beauty%20Spa%2C%20quiero%20hacer%20una%20consulta." rel="noopener noreferrer" aria-label="Escribir a R&amp;G Beauty Spa por WhatsApp">
+  <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path fill="#fff" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zM20.46 3.49A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.49-8.42z"/></svg>
+</a>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}Auditoría{% endblock %}
+{% block panel %}
+<h1>Auditoría</h1>
+{% if not filas %}<div class="tarjeta estados-vacios"><p>Todavía no hay acciones registradas.</p></div>{% endif %}
+<div class="tarjeta tabla-wrap"><table>
+<thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>Detalle</th><th>IP</th></tr></thead>
+<tbody>{% for f in filas %}<tr><td>{{ f.fecha|fecha }}</td><td>{{ f.usuario }}</td><td>{{ f.accion }}</td><td>{{ f.entidad }} {{ f.id_entidad or '' }}</td><td>{{ f.detalle }}</td><td>{{ f.ip_origen }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

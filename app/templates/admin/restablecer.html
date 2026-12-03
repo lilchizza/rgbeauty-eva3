@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Elegir contraseña{% endblock %}
+{% block contenido %}
+<h1>Elegir contraseña</h1>
+{% if not valido %}
+  <div class="msg error" role="alert"><span aria-hidden="true">✖</span><span>El enlace no es válido o ya expiró. Pide uno nuevo desde «Olvidé mi contraseña».</span></div>
+  <a class="btn" href="{{ url_for('admin.recuperar') }}">Pedir un enlace nuevo</a>
+{% else %}
+  {% if problemas %}<div class="msg error" role="alert"><span aria-hidden="true">✖</span><span>No pudimos guardar la contraseña: {{ problemas|join('; ') }}.</span></div>{% endif %}
+  <form class="tarjeta" method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="campo"><label for="clave">Contraseña nueva *</label><input id="clave" name="clave" type="password" autocomplete="new-password" required><div class="ayuda">Mínimo 10 caracteres, con letras y números.</div></div>
+    <div class="campo"><label for="repetida">Repite la contraseña *</label><input id="repetida" name="repetida" type="password" autocomplete="new-password" required></div>
+    <button class="btn" type="submit">Guardar contraseña</button>
+  </form>
+{% endif %}
+{% endblock %}

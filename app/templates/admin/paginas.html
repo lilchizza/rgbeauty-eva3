@@ -1,0 +1,26 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}Contenido{% endblock %}
+{% block panel %}
+{% macro boton(id_pagina, nuevo, texto, permiso) %}
+      <form class="en-linea" method="post" action="{{ url_for('admin.pagina_estado', id_pagina=id_pagina) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="nuevo" value="{{ nuevo }}">
+        {% if puede(permiso) %}<button class="btn" type="submit">{{ texto }}</button>
+        {% else %}<button class="btn" type="button" disabled aria-disabled="true">🔒 {{ texto }}</button><span class="candado">Solo la dueña</span>{% endif %}
+      </form>{% endmacro %}
+
+<h1>Contenido del sitio</h1>
+<p><a class="btn" href="{{ url_for('admin.pagina_nueva') }}">Nueva página</a></p>
+{% if not paginas %}<div class="tarjeta estados-vacios"><p>Aún no hay páginas. Crea la primera.</p></div>{% endif %}
+<div class="tarjeta tabla-wrap"><table>
+<thead><tr><th>Título</th><th>Estado</th><th>Versión</th><th>Autora</th><th>Acciones</th></tr></thead>
+<tbody>{% for p in paginas %}<tr>
+  <td>{{ p.titulo }}<br><span class="candado">/p/{{ p.slug }}</span></td>
+  <td><span class="etq {{ p.estado }}">{{ p.estado|replace('_',' ') }}</span></td><td>{{ p.version }}</td><td>{{ p.autor }}</td>
+  <td><div class="acciones">
+    <a class="btn sec" href="{{ url_for('admin.pagina_editar', id_pagina=p.id_pagina) }}">{{ 'Ver' if p.estado=='PUBLICADA' else 'Editar' }}</a>
+
+    {% if p.estado=='BORRADOR' %}{{ boton(p.id_pagina,'EN_REVISION','Enviar a revisión','CONTENIDO_EDITAR') }}{% endif %}
+    {% if p.estado=='EN_REVISION' %}{{ boton(p.id_pagina,'PUBLICADA','Publicar','CONTENIDO_PUBLICAR') }}{{ boton(p.id_pagina,'BORRADOR','Devolver a borrador','CONTENIDO_PUBLICAR') }}{% endif %}
+    {% if p.estado=='PUBLICADA' %}{{ boton(p.id_pagina,'BORRADOR','Despublicar','CONTENIDO_PUBLICAR') }}{% endif %}
+  </div></td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

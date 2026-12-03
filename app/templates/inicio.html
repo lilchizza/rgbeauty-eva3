@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block mclase %}ancho{% endblock %}
+{% block contenido %}
+<section class="hero"><div class="hero-in">
+  <p class="orn" aria-hidden="true">◆ ◆ ◆ ◆ ◆ ◆</p>
+  <p class="sobretitulo">Somos</p>
+  <h1>{{ pagina.titulo if pagina else 'R&G Beauty Spa' }}</h1>
+  {% if pagina %}<div class="hero-texto">{% for b in pagina.bloques %}<div>{{ b.contenido|limpio|safe }}</div>{% endfor %}</div>
+  {% else %}<div class="hero-texto"><p>Peluquería, productos profesionales para el cabello y accesorios en Copiapó.</p></div>{% endif %}
+  <div class="hero-cta"><a class="btn" href="{{ url_for('publico.reservar') }}">Reservar hora</a><a class="btn sec" href="{{ url_for('publico.catalogo') }}">Ver productos</a></div>
+</div></section>
+<div class="contenedor">
+  <nav class="categorias" aria-label="Categorías del sitio">
+    <a class="btn cat" href="{{ url_for('publico.lista_servicios') }}">Servicios</a>
+    <a class="btn cat" href="{{ url_for('publico.catalogo', cat='productos') }}">Productos</a>
+    <a class="btn cat" href="{{ url_for('publico.catalogo', cat='profesionales') }}">Para profesionales</a>
+    <a class="btn cat" href="{{ url_for('publico.catalogo', cat='accesorios') }}">Accesorios</a>
+  </nav>
+{% if destacados %}
+  <div class="titulo-seccion"><p class="orn" aria-hidden="true">◆ ◆ ◆</p><h2>Productos destacados</h2><p>Una selección de lo que más cuidamos para tu cabello.</p></div>
+  <div class="grilla tres">{% for p in destacados %}
+    {% include "_tarjeta_producto.html" %}{% endfor %}</div>
+  <p class="centrado"><a class="btn sec" href="{{ url_for('publico.catalogo') }}">Ver todos los productos</a></p>
+{% endif %}
+  <div class="titulo-seccion"><p class="orn" aria-hidden="true">◆ ◆ ◆</p><h2>Servicios de peluquería</h2><p>Elige el servicio y revisa los horarios disponibles.</p></div>
+  <div class="grilla tres">{% for k, sv in servicios.items() %}
+    <article class="tarjeta servicio"><img src="{{ url_for('static', filename='img/servicios/' + sv.imagen + '.svg') }}" alt="" loading="lazy" width="480" height="360"><div class="cuerpo"><h3>{{ sv.nombre }}</h3><p>{{ sv.texto }}</p><a class="btn sec chico" href="{{ url_for('publico.reservar', servicio=k) }}">Ver horarios</a></div></article>{% endfor %}
+  </div>
+  <div class="titulo-seccion"><p class="orn" aria-hidden="true">◆ ◆ ◆</p><h2>Comprar es simple</h2></div>
+  <div class="pasos">
+    <div class="paso"><h3>Elige tus productos</h3><p>Revisa el stock actualizado y agrégalos al carrito.</p></div>
+    <div class="paso"><h3>Ingresa tus datos</h3><p>Validamos tu RUT, correo y celular para evitar errores.</p></div>
+    <div class="paso"><h3>Confirma tu pedido</h3><p>El total lo calcula el módulo de ventas y recibes tu número de pedido.</p></div>
+  </div>
+  <section class="cta" aria-labelledby="t-contacto"><h2 id="t-contacto">¿Quieres asesoría para tu cabello?</h2>
+    <p>Escríbenos por WhatsApp al {{ negocio.whatsapp }} o síguenos en Instagram {{ negocio.instagram_usuario }}. Atendemos {{ negocio.horario|lower }}.</p>
+    <div class="hero-cta"><a class="btn" href="{{ negocio.wa_link }}" rel="noopener noreferrer">Escribir por WhatsApp</a><a class="btn sec" href="{{ negocio.instagram }}" rel="noopener noreferrer">Ver Instagram</a></div>
+  </section>
+</div>
+{% endblock %}

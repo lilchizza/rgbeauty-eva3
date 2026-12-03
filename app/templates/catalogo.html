@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}{{ categorias[cat] if cat else 'Productos' }}{% endblock %}
+{% block contenido %}
+<p class="orn" aria-hidden="true">◆ ◆ ◆</p>
+<h1>{{ categorias[cat] if cat else 'Productos' }}</h1>
+<nav class="filtros" aria-label="Filtrar productos por categoría">
+  <a class="chip" href="{{ url_for('publico.catalogo') }}" {% if not cat %}aria-current="true"{% endif %}>Todos</a>
+  {% for k, nombre in categorias.items() %}<a class="chip" href="{{ url_for('publico.catalogo', cat=k) }}" {% if cat==k %}aria-current="true"{% endif %}>{{ nombre }}</a>{% endfor %}
+</nav>
+{% if not ventas_ok %}
+  <div class="msg aviso" role="alert"><span aria-hidden="true">⚠</span><span>El catálogo no está disponible por ahora. El resto del sitio sigue funcionando; intenta de nuevo en unos minutos o escríbenos por WhatsApp al {{ whatsapp }}.</span></div>
+{% else %}
+  {% if not inv_ok %}<div class="msg info" role="status"><span aria-hidden="true">ℹ</span><span>No pudimos confirmar el stock exacto ahora. Lo verificamos al momento de comprar.</span></div>{% endif %}
+  {% if not productos %}<div class="tarjeta estados-vacios"><p>{% if cat %}Todavía no hay productos en esta categoría.{% else %}Todavía no hay productos publicados.{% endif %}</p>{% if cat %}<a class="btn sec" href="{{ url_for('publico.catalogo') }}">Ver todos los productos</a>{% endif %}</div>{% endif %}
+  <div class="grilla">
+  {% for p in productos %}{% set comprar = true %}{% set nivel = 2 %}{% include "_tarjeta_producto.html" %}{% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

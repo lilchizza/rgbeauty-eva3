@@ -1,0 +1,25 @@
+<article class="tarjeta producto">
+  <div class="foto"><img src="{{ imagen_producto(p.id) }}" alt="{{ p.nombre }}" loading="lazy" width="480" height="480">
+    {% if p.precio_antes %}<span class="oferta">¡Oferta!</span>{% endif %}
+    <span class="estado">{% if p.estado_stock=='DISPONIBLE' %}<span class="etq DISPONIBLE">✓ Disponible</span>
+      {% elif p.estado_stock=='POCAS' %}<span class="etq POCAS">⚠ Quedan {{ p.disponible }}</span>
+      {% elif p.estado_stock=='AGOTADO' %}<span class="etq AGOTADO">✖ Agotado</span>
+      {% else %}<span class="etq DESCONOCIDO">ℹ Consulta disponibilidad</span>{% endif %}</span></div>
+  <div class="cuerpo">
+    {% if p.marca %}<p class="marca-prod">{{ p.marca }}</p>{% endif %}
+    <h{{ nivel|default(3) }}>{{ p.nombre }}</h{{ nivel|default(3) }}>
+    <p>{{ p.descripcion }}</p>
+    <div class="precio">{% if p.precio_antes %}<span class="antes"><span class="solo-lector">Precio anterior </span>{{ p.precio_antes|clp }}</span> {% endif %}{{ p.precio|clp }}</div>
+    {% if comprar %}
+      {% if p.estado_stock=='AGOTADO' %}
+        <button class="btn" disabled aria-disabled="true">Agotado</button>
+      {% else %}
+      <form class="compra" method="post" action="{{ url_for('publico.carrito_agregar') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="id" value="{{ p.id }}">
+        <div class="campo"><label for="c{{ p.id }}">Cant.</label><input id="c{{ p.id }}" name="cantidad" type="number" min="1" max="10" value="1"></div>
+        <button class="btn" type="submit">Agregar</button>
+      </form>
+      {% endif %}
+    {% else %}<a class="btn sec" href="{{ url_for('publico.catalogo', cat=p.categoria) }}">Ver en el catálogo</a>{% endif %}
+  </div>
+</article>

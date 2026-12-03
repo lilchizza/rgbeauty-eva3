@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Pedido confirmado{% endblock %}
+{% block contenido %}
+<div class="tarjeta exito-grande">
+  <div class="circulo" aria-hidden="true">✓</div>
+  <h1>Pedido recibido</h1>
+  <div class="msg exito" role="status"><span aria-hidden="true">✓</span><span>Registramos tu pedido N.º {{ id_pedido }}.</span></div>
+  {% if total is not none %}<p>Total confirmado por el módulo de ventas</p><p class="total">{{ total|clp }}</p>{% endif %}
+  <p>Estado: {% if estado %}<strong>{{ estado }}</strong>{% else %}<span class="etq DESCONOCIDO">ℹ Estamos actualizando el estado</span>{% endif %}</p>
+  {% if url_pago %}<p class="candado">Pago simulado: en producción se redirige a la pasarela del módulo de ventas ({{ url_pago }}).</p>{% endif %}
+  <a class="btn" href="{{ url_for('publico.catalogo') }}">Seguir comprando</a>
+</div>
+{% endblock %}

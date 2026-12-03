@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Reservar hora{% endblock %}
+{% block contenido %}
+<p class="orn" aria-hidden="true">◆ ◆ ◆</p>
+<h1>Reservar hora</h1>
+<p>Elige el servicio y la fecha para ver los horarios que informa el módulo de citas. Atendemos {{ negocio.horario|lower }}.</p>
+{% if aviso %}<div class="msg aviso" role="alert"><span aria-hidden="true">⚠</span><span>{{ aviso }} Mientras tanto puedes reservar por WhatsApp al {{ whatsapp }}. El resto del sitio sigue funcionando.</span></div>{% endif %}
+{% if error %}<div class="msg error" role="alert"><span aria-hidden="true">✖</span><span>{{ error }}</span></div>{% endif %}
+<div class="dos-col">
+<form class="tarjeta" method="get" action="{{ url_for('publico.reservar') }}">
+  <div class="campo"><label for="servicio">Servicio *</label>
+    <select id="servicio" name="servicio" required><option value="">Elige un servicio</option>
+    {% for k,v in servicios.items() %}<option value="{{ k }}" {{ 'selected' if k==servicio }}>{{ v }}</option>{% endfor %}</select></div>
+  <div class="campo"><label for="fecha">Fecha *</label><input id="fecha" name="fecha" type="date" min="{{ minimo }}" max="{{ maximo }}" value="{{ fecha }}" required></div>
+  <button class="btn" type="submit">Ver horarios</button>
+  <p class="candado">¿Prefieres hablar con nosotras? <a href="{{ negocio.wa_link }}" rel="noopener noreferrer">Reserva por WhatsApp</a>.</p>
+</form>
+<div class="tarjeta servicio"><img src="{{ url_for('static', filename='img/servicios/' + (detalle.imagen if detalle else 'corte') + '.svg') }}" alt="" width="480" height="360"><div class="cuerpo"><h2 class="sin-margen">{{ detalle.nombre if detalle else 'Elige tu servicio' }}</h2><p>{{ detalle.texto if detalle else 'Los horarios los entrega el módulo de citas en tiempo real.' }}</p></div></div>
+</div>
+{% if horarios is not none %}
+  <h2>Horarios disponibles</h2>
+  {% if not horarios %}<div class="tarjeta estados-vacios"><p>No hay horarios para esa fecha. Prueba con otro día.</p></div>{% endif %}
+  <div class="horarios">{% for h in horarios %}
+    <div class="horario"><strong>{{ h.hora }}</strong>con {{ h.profesional }}<br><span class="candado">Continúas en el módulo de citas (otro equipo; simulado).</span></div>{% endfor %}</div>
+{% endif %}
+{% endblock %}
