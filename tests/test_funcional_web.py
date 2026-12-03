@@ -308,6 +308,7 @@ class FuncionalAdmin(Entorno):
         self.assertRegex(t, r'<img src="/fotos/4\.png\?v=\d+" alt="Oxidante')            # la foto subida reemplaza a la ilustracion
         rf = self.cliente.get("/fotos/4.png")
         self.assertEqual((rf.status_code, rf.headers["Content-Type"]), (200, "image/png"))
+        rf.close()
         self.assertEqual(len(self.auditoria("SUBIR_FOTO")), 1)
         self.post("/admin/productos/4/foto/quitar", c=asistente)
         self.assertFalse(os.path.exists(ruta))
