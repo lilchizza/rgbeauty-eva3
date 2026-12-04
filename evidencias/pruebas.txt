@@ -1,73 +1,87 @@
-RG Beauty Spa - Ejecucion de pruebas Unidad III | fecha: 02-12-2026 20:02
-Ambiente: Python 3.12.3 | SQLite 3.45.1 | Linux x86_64 | BD temporal con datos ficticios | modulos simulados por HTTP
+RG Beauty Spa - Ejecucion de pruebas Unidad III | fecha: 03-12-2026 21:24
+Ambiente: Python 3.14.7 | SQLite 3.50.4 | Windows AMD64 | BD temporal con datos ficticios | modulos simulados por HTTP
 ==============================================================================================================
 ID     Estado             ms  Descripcion
-PA01   APROBADA         24.3  contraste de la paleta cumple WCAG AA cuando se usa segun la guia
-PA02   APROBADA        127.4  estructura accesible en las pantallas principales
-PD01   APROBADA         32.0  el esquema crea las 12 tablas y los datos base
-PD02   APROBADA         24.4  el motor rechaza datos invalidos
-PD03   APROBADA         29.1  las consultas frecuentes usan indices
-PD04   APROBADA         20.4  consultas de permisos y paginas son coherentes con el modelo
-PD05   APROBADA         29.5  si algo falla a mitad no queda una pagina a medias
-PD06   APROBADA         21.9  al borrar una pagina se borran sus bloques
-PD07   APROBADA         20.1  el esquema postgresql se genera con identidad y jsonb
-PF01   APROBADA         49.4  catalogo muestra stock combinando ventas e inventario
-PF02   APROBADA         64.9  compra completa el total lo calcula el modulo de ventas
-PF03   APROBADA         66.9  datos invalidos muestran mensajes y no crean pedido
-PF04   APROBADA         68.6  doble envio no duplica el pedido
-PF05   APROBADA        116.3  envios simultaneos con la misma sesion crean un solo pedido
-PF06   APROBADA        117.0  producto agotado y limites de cantidad
-PF07   APROBADA         81.4  compra con stock agotado en el momento del pago
-PF08   APROBADA        860.8  reservar hora con citas disponible y con citas caido
-PF09   APROBADA         32.0  validacion de servicio y fecha en reservas
-PF10   APROBADA         51.1  catalogo con ventas caido muestra aviso y el inicio sigue
-PF11   APROBADA         50.9  inventario caido muestra productos sin cantidad exacta
-PF12   APROBADA        124.4  flujo de publicacion asistente envia duena publica
-PF13   APROBADA         98.4  la asistente no publica no gestiona usuarios ni cambia precios
-PF14   APROBADA         96.0  duena cambia precio y asistente edita descripcion
-PF15   APROBADA         75.1  invitacion de usuario la persona elige su clave e ingresa
-PF16   APROBADA         72.7  reglas de usuarios ultima duena y autodesactivacion
-PF17   APROBADA         89.9  edicion de paginas validaciones y pagina publicada no editable
-PF18   APROBADA         81.8  modulos verificar conexion y estado
-PF19   APROBADA         68.5  cada producto muestra su imagen y una foto real tiene prioridad
-PF20   APROBADA         63.4  la portada muestra destacados y sigue funcionando sin ventas
-PF21   APROBADA         68.0  categorias ofertas y campos opcionales del contrato
-PF22   APROBADA         61.3  servicios contacto y datos del negocio
-PF23   APROBADA        124.4  la asistente sube y quita la foto de un producto
-PF24   APROBADA        171.8  todos los enlaces e imagenes internos responden
-PI01   APROBADA         21.4  gateway consulta y valida la respuesta del modulo de citas
-PI02   APROBADA        820.4  modulo caido degrada solo esa parte del sitio
-PI03   APROBADA         21.4  circuit breaker abre no llama y se recupera
-PI04   APROBADA         20.7  reintenta errores transitorios pero no los de cliente
-PI05   APROBADA         26.9  respuesta que viola el contrato se rechaza y se registra
-PI06   APROBADA         26.5  checkout ignora precios del navegador y evita pedidos duplicados
-PI07   APROBADA         30.9  el modulo recibe la identidad firmada y rechaza tokens falsos
-PI08   APROBADA         83.9  acciones administrativas quedan auditadas incluso las rechazadas
-PR01   APROBADA      12540.3  gateway agrega tres modulos en paralelo con latencias reales de red
-PR02   APROBADA      15844.4  carga concurrente 25 visitantes comprando sin pedidos duplicados
-PS01   APROBADA         79.3  inyeccion sql funciona con concatenacion y falla con consulta parametrizada
-PS02   APROBADA        378.4  claves con hash salado y verificable
-PS03   APROBADA        109.0  bloqueo tras 5 intentos y mensaje generico
-PS04   APROBADA        119.1  contenido editable no puede inyectar scripts
-PS05   APROBADA         47.2  asistente no escala privilegios ni ve borradores publicamente
-PS06   APROBADA         64.9  recuperacion de contrasena segura
-PS08   APROBADA         42.9  csrf y cabeceras de seguridad
-PS09   APROBADA         20.9  restauracion de respaldo en base vacia
-PS10   APROBADA         39.8  cookie de sesion con atributos seguros
-PS11   APROBADA         26.3  errores sin datos tecnicos
-PS12   APROBADA         63.8  sesion de una cuenta desactivada deja de servir
-PS13   APROBADA         57.0  un pedido solo lo ve quien lo hizo
-PS14   APROBADA         48.7  el precio enviado por el navegador se ignora en la compra
-PS15   APROBADA        151.3  la subida de fotos rechaza archivos peligrosos y exige permiso
+PA01   APROBADA         60.8  contraste de la paleta cumple WCAG AA cuando se usa segun la guia
+PA02   APROBADA        299.8  estructura accesible en las pantallas principales
+PD01   APROBADA       1082.3  el esquema crea las 12 tablas y los datos base
+PD02   APROBADA       1149.2  el motor rechaza datos invalidos
+PD03   APROBADA        731.6  las consultas frecuentes usan indices
+PD04   APROBADA       1114.3  consultas de permisos y paginas son coherentes con el modelo
+PD05   APROBADA        952.5  si algo falla a mitad no queda una pagina a medias
+PD06   APROBADA        834.4  al borrar una pagina se borran sus bloques
+PD07   APROBADA        828.6  el esquema postgresql se genera con identidad y jsonb
+PF01   APROBADA        956.9  catalogo muestra stock combinando ventas e inventario
+PF02   APROBADA       2163.4  compra completa el total lo calcula el modulo de ventas
+PF03   APROBADA       1311.3  datos invalidos muestran mensajes y no crean pedido
+PF04   APROBADA       1879.2  doble envio no duplica el pedido
+PF05   APROBADA        805.7  envios simultaneos con la misma sesion crean un solo pedido
+PF06   APROBADA       1294.2  producto agotado y limites de cantidad
+PF07   APROBADA       1284.1  compra con stock agotado en el momento del pago
+PF08   APROBADA       1990.4  reservar hora con citas disponible y con citas caido
+PF09   APROBADA        651.1  validacion de servicio y fecha en reservas
+PF10   APROBADA        901.9  catalogo con ventas caido muestra aviso y el inicio sigue
+PF11   APROBADA        674.5  inventario caido muestra productos sin cantidad exacta
+PF12   APROBADA       2054.6  flujo de publicacion asistente envia duena publica
+PF13   APROBADA       2266.3  la asistente no publica no gestiona usuarios ni cambia precios
+PF14   APROBADA       2162.8  duena cambia precio y asistente edita descripcion
+PF15   APROBADA       2028.1  invitacion de usuario la persona elige su clave e ingresa
+PF16   APROBADA       1600.4  reglas de usuarios ultima duena y autodesactivacion
+PF17   APROBADA       1595.0  edicion de paginas validaciones y pagina publicada no editable
+PF18   APROBADA       1772.0  modulos verificar conexion y estado
+PF19   APROBADA        970.0  cada producto muestra su imagen y una foto real tiene prioridad
+PF20   APROBADA        687.9  la portada muestra destacados y sigue funcionando sin ventas
+PF21   APROBADA       1274.6  categorias ofertas y campos opcionales del contrato
+PF22   APROBADA        827.3  servicios contacto y datos del negocio
+PF23   APROBADA       2436.3  la asistente sube y quita la foto de un producto
+PF24   APROBADA       1767.2  todos los enlaces e imagenes internos responden
+PI01   APROBADA        727.7  gateway consulta y valida la respuesta del modulo de citas
+PI02   APROBADA       1467.5  modulo caido degrada solo esa parte del sitio
+PI03   APROBADA       1501.5  circuit breaker abre no llama y se recupera
+PI04   APROBADA       1855.9  reintenta errores transitorios pero no los de cliente
+PI05   APROBADA       2575.2  respuesta que viola el contrato se rechaza y se registra
+PI06   APROBADA       2692.3  checkout ignora precios del navegador y evita pedidos duplicados
+PI07   APROBADA       2711.1  el modulo recibe la identidad firmada y rechaza tokens falsos
+PI08   APROBADA        199.3  acciones administrativas quedan auditadas incluso las rechazadas
+PR01   APROBADA      13216.1  gateway agrega tres modulos en paralelo con latencias reales de red
+PR02   FALLIDA       16581.9  carga concurrente 25 visitantes comprando sin pedidos duplicados
+PS01   APROBADA        144.4  inyeccion sql funciona con concatenacion y falla con consulta parametrizada
+PS02   APROBADA        878.3  claves con hash salado y verificable
+PS03   APROBADA        350.2  bloqueo tras 5 intentos y mensaje generico
+PS04   APROBADA        230.1  contenido editable no puede inyectar scripts
+PS05   APROBADA         92.7  asistente no escala privilegios ni ve borradores publicamente
+PS06   APROBADA        170.0  recuperacion de contrasena segura
+PS08   APROBADA        103.8  csrf y cabeceras de seguridad
+PS09   APROBADA         90.3  restauracion de respaldo en base vacia
+PS10   APROBADA        123.4  cookie de sesion con atributos seguros
+PS11   APROBADA         92.3  errores sin datos tecnicos
+PS12   APROBADA        184.6  sesion de una cuenta desactivada deja de servir
+PS13   APROBADA        177.9  un pedido solo lo ve quien lo hizo
+PS14   APROBADA        154.9  el precio enviado por el navegador se ignora en la compra
+PS15   APROBADA        475.8  la subida de fotos rechaza archivos peligrosos y exige permiso
 PU01   APROBADA          0.1  validaciones de rut telefono y correo
 PU02   APROBADA          0.0  politica de contrasenas
-PU03   APROBADA          0.1  sanitizacion de contenido y slug
+PU03   APROBADA          0.2  sanitizacion de contenido y slug
 PU05   APROBADA          0.0  transiciones de estado de pagina
 PU06   APROBADA          0.1  token de servicio firmado con expiracion
 PU07   APROBADA          0.1  cantidades del carrito y descarte de precios
 PU08   APROBADA          0.0  estado de stock en los limites
 --------------------------------------------------------------------------------------------------------------
-Total: 64 | Aprobadas: 64 | Falladas: 0 | Errores: 0
+Total: 64 | Aprobadas: 63 | Falladas: 1 | Errores: 0
+
+DETALLE tests.test_rendimiento_a11y.Rendimiento.test_PR02_carga_concurrente_25_visitantes_comprando_sin_pedidos_duplicados
+Traceback (most recent call last):
+  File "C:\Users\Bastian\Documents\GitHub\rgbeauty-eva3\tests\test_rendimiento_a11y.py", line 82, in test_PR02_carga_concurrente_25_visitantes_comprando_sin_pedidos_duplicados
+    self.assertEqual(errores, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Lists differ: ['ReadTimeout(ReadTimeoutError("HTTPConnec[807 chars]"))'] != []
+
+First list contains 7 additional elements.
+First extra element 0:
+'ReadTimeout(ReadTimeoutError("HTTPConnectionPool(host=\'127.0.0.1\', port=64623): Read timed out. (read timeout=10)"))'
+
+Diff is 922 characters long. Set self.maxDiff to None to see it.
+
 
 Mediciones:
 
@@ -87,5 +101,5 @@ Mediciones:
     [PA-01]  7.00:1 (min 4.5) OK    Texto secundario gris sobre blanco
     [PA-01]  4.55:1 (min 4.5) OK    Horario ocupado (gris/gris claro)
     [PA-01]  1.95:1 (min 4.5) USO PROHIBIDO EN LA GUIA -> Rosa claro E9A8BA como texto sobre blanco
-    [PR-01] paralelo (60): p50=123 ms p95=124 ms max=125 ms | secuencial (20): p50=256 ms | latencias 50/80/120 ms (umbral p95 <= 500 ms)
-    [PR-02] 15 s, 25 visitantes: 658 compras, 0 errores | catalogo p50=38 ms p95=763 ms | compra p50=29 ms p95=669 ms | pedidos en ventas=658
+    [PR-01] paralelo (60): p50=125 ms p95=139 ms max=147 ms | secuencial (20): p50=285 ms | latencias 50/80/120 ms (umbral p95 <= 500 ms)
+    [PR-02] 15 s, 25 visitantes: 356 compras, 7 errores | catalogo p50=47 ms p95=2967 ms | compra p50=31 ms p95=110 ms | pedidos en ventas=357
